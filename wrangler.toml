@@ -1,0 +1,8 @@
+name = "ak-photography"
+compatibility_date = "2025-11-01"
+pages_build_output_dir = "./dist/ak/browser"
+
+# Temporary owner notification destinations for the enquiry form.
+[vars]
+STUDIO_EMAIL = "maheshkannedari@gmail.com"
+STUDIO_WHATSAPP = "919704610236"

@@ -1,0 +1,47 @@
+<ak-photo-hero heading="Wedding photography in Ongole" description="For the people you love and the day you remember.">
+  <a routerLink="/enquire">Check date availability</a>
+  <a routerLink="/portfolio">View portfolio</a>
+</ak-photo-hero>
+    <div class="hero-following-content">
+@if(selectedStories.length){
+  <section class="selection" aria-labelledby="selected-stories">
+    <div class="journal-heading"><h2 id="selected-stories">Selected <i>stories</i></h2></div>
+    <div class="journal-entries">
+      @for(story of selectedStories; track story.slug){
+        <article class="journal-entry">
+          <a class="journal-photo" [routerLink]="['/portfolio', story.slug]" [attr.aria-label]="'Open ' + story.title">
+            <img loading="lazy" width="600" height="750" [src]="story.photos[0].image" [alt]="story.photos[0].alt">
+          </a>
+          <div class="journal-caption">
+            <small>{{story.category}} · {{story.photos.length}} photographs</small>
+            <h3>{{story.title}}</h3>
+            <p>{{story.intro}}</p>
+            <a [routerLink]="['/portfolio',story.slug]">View story ↗</a>
+          </div>
+        </article>
+      }
+    </div>
+    <a class="journal-all" routerLink="/portfolio">Browse the portfolio ↗</a>
+  </section>
+}
+<section class="selection" aria-labelledby="selected-films">
+  <div class="journal-heading"><h2 id="selected-films">Selected <i>films</i></h2></div>
+  <div class="journal-entries">
+    @for(item of selectedFilmStories; track item.id){
+      <article class="journal-entry">
+        <div class="journal-photo"><ak-film #card [film]="item.film" [mediaOnly]="true"/></div>
+        <div class="journal-caption film-caption">
+          <small>{{item.category}} · {{item.film.duration}}</small>
+          <h3>{{item.title}}</h3>
+          <p>{{item.intro}}</p>
+          @if(!card.playing()){
+            <button type="button" (click)="card.play()" [attr.aria-label]="'Watch ' + item.title">Watch film ↗</button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+  <a class="journal-all" routerLink="/films">Browse all videos ↗</a>
+</section>
+<ak-instagram-photos/>
+</div>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title">
+  <title id="title">MM · Since 2026</title>
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#97143f"/><stop offset=".52" stop-color="#974296"/><stop offset="1" stop-color="#96163f"/></linearGradient>
+    <radialGradient id="node"><stop stop-color="#884682"/><stop offset="1" stop-color="#9d1944"/></radialGradient>
+    <g id="arm"><path fill="url(#ink)" d="M86 21a12 12 0 0 1 12 12q0 4 4 8l10 10q8 7 16 0l10-10q4-4 4-8a12 12 0 1 1 12 12q-5 0-9 4l-10 10q-3 4-3 8a12 12 0 1 1-24 0q0-5-4-9l-10-10q-3-3-8-3a12 12 0 1 1 0-24Z"/><circle cx="120" cy="33" r="10" fill="url(#node)"/><circle cx="154" cy="67" r="8" fill="#97183e"/></g>
+    <path id="m" d="M0 32V0h8l9 16 9-16h8v32h-9V16l-5 9h-7l-5-9v16Z"/>
+  </defs>
+  <path d="m120 33 70 70-70 70-70-70Z" fill="none" stroke="#741634" stroke-width="3"/>
+  <use href="#arm"/><use href="#arm" transform="rotate(90 120 103)"/><use href="#arm" transform="rotate(180 120 103)"/><use href="#arm" transform="rotate(270 120 103)"/>
+  <g fill="url(#ink)"><use href="#m" x="103" y="85"/><use href="#m" x="82" y="210"/><use href="#m" x="124" y="210"/></g>
+  <text x="122" y="269" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="18" letter-spacing="5" fill="#a01643">SINCE 2026</text>
+</svg>

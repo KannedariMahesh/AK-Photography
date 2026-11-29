@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="AK Photography">
+  <circle cx="160" cy="160" r="160" fill="#000"/>
+  <g transform="translate(57 50) scale(.423) translate(-761 -86)">
+    <path fill="#fff" d="M800 333l83-215h58l44 116-49 27-24-57-39 91zM949 365l65-52 46 113h-62l-24-61zM1029 118h59l1 64-60 31zM1028 300l182-143-77 99 116 170h-70l-91-135-2 135h-19l-39-109z"/>
+    <path fill="#fa0406" d="M763 426l33-82L1283 88 858 426z"/>
+    <path fill="#cb0000" d="M763 426L1283 88 858 426z"/>
+  </g>
+  <text x="160" y="229" fill="#fff" text-anchor="middle" font-family="Georgia,serif" font-size="39">Photography</text>
+</svg>

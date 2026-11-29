@@ -1,0 +1,19 @@
+.selection { color:#324452; text-align:center }
+.journal-heading { display:flex; align-items:center; justify-content:center; gap:clamp(1rem,4vw,4rem); margin-bottom:clamp(2rem,4vw,4rem) }
+.journal-heading::before,.journal-heading::after {content:'';height:1px;background:#b5c1c5;flex:1}
+.journal-heading h2 {margin:0}
+.journal-entries {display:grid;grid-template-columns:1.12fr 1fr 1.12fr;align-items:start;gap:clamp(1rem,3.5vw,4rem)}
+.journal-entry:nth-child(3n+2) {margin-top:clamp(2rem,5vw,6rem)}
+.journal-photo {display:block;padding:.45rem;background:white;border:1px solid #d8d5cb}
+.journal-photo img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.journal-caption {position:relative;background:#f6f2e9;width:92%;margin:-1.3rem auto 0;padding:clamp(1rem,2vw,2rem)}
+.journal-caption h3 {margin:.35rem 0;font-size:clamp(2rem,3.1vw,3.5rem)}
+.journal-caption p {margin:.7rem auto 1rem;max-width:34ch}
+.journal-all {display:inline-block;margin-top:2.5rem}
+@media(max-width:760px){
+  .journal-entries {grid-template-columns:1fr;gap:2.2rem;max-width:32rem;margin:auto}
+  .journal-entry:nth-child(3n+2){margin-top:0}
+}
+
+.film-caption {margin-top:0}
+.film-caption button {background:transparent;color:inherit;border:0;padding:.35rem .5rem;text-decoration:underline;text-underline-offset:.2em}
