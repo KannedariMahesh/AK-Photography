@@ -1,6 +1,14 @@
 name = "ak-photography"
 compatibility_date = "2025-11-01"
-pages_build_output_dir = "./dist/ak/browser"
+main = "worker.js"
+
+# Static site (Angular build output). Only /api/* runs the Worker; everything else
+# is served straight from the assets, and unknown URLs fall back to index.html.
+[assets]
+directory = "./dist/ak/browser"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
 
 # Temporary owner notification destinations for the enquiry form.
 [vars]

@@ -20,10 +20,11 @@ Open the localhost URL Wrangler prints (usually http://localhost:8788). This ser
 - src/_tokens.scss controls colour, typography, gutter and mobile breakpoint. src/styles.scss contains page layouts. Route components are in src/app/features and reusable cards are in src/app/shared.
 - src/app/core/enquiry-service.ts handles all API submissions. Change studio.api for another backend. The new API must allow the frontend origin, validate requests, support idempotency and return JSON containing reference after provider acceptance. If moving the existing function cross-origin, explicitly allow the intended origin and implement CORS preflight.
 
-## Deploy to Cloudflare Pages
-1. Create a free Cloudflare account, a Git repository, and install the dependencies. Run `npx wrangler login`.
-2. Configure the Pages project to build with `npm run build` and publish `dist/ak/browser`. Deploy the root `functions` directory alongside the frontend.
-3. Set the following server-side environment variables in Pages and redeploy. Use the ignored `.dev.vars` for local previews.
+## Deploy to Cloudflare (Workers with static assets)
+The site is deployed as a Cloudflare Worker that serves the Angular build as static assets. `worker.js` routes `/api/enquiries` and `/api/instagram` to the handlers in `functions/api`; everything else is served from `dist/ak/browser`, falling back to `index.html` for app routes.
+1. Create a free Cloudflare account and connect this GitHub repository under Workers & Pages (Import a repository). Use build command `npm run build` and deploy command `npx wrangler deploy`, and set the build variable `NODE_VERSION` to `24`. Or deploy from your machine with `npx wrangler login`, `npm run build`, then `npm run deploy`.
+2. Preview locally with `npm run build` then `npm run preview`.
+3. Add the secrets under the Worker's Settings, Variables and Secrets (type Secret), and keep non-secret values in the `[vars]` section of `wrangler.toml`, because each deploy overwrites dashboard plain variables with the file. Redeploy afterwards. Use the ignored `.dev.vars` for local previews.
 
 | Channel | Settings |
 | --- | --- |
