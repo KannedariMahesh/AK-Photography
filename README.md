@@ -35,5 +35,11 @@ Each valid submission attempts both studio notifications. The customer selects h
 
 For email enquiries use Reply in the studio inbox. For WhatsApp enquiries open a conversation with the customer number included in the alert. Acceptance by either provider returns the enquiry reference. A partial failure is logged on the Pages Function with the reference and channel statuses. Check provider delivery logs for final delivery. Email retries reuse the provider idempotency key. If a WhatsApp response is lost, a manual retry may send another alert bearing the same reference.
 
+## Save enquiries in D1 (recommended)
+Every valid enquiry is written to the `enquiries` table before email or WhatsApp is attempted, so a lead is never lost. The form succeeds if the enquiry was saved or any notification was accepted. A repeated send with the same key is answered without notifying twice.
+1. In Cloudflare open Storage & Databases, D1, your database, Console, and run the SQL in `migrations/0001_enquiries.sql` once.
+2. In `wrangler.toml` uncomment the `[[d1_databases]]` block and fill in your database name and ID, then commit and push.
+3. Read enquiries in the same Console with `SELECT * FROM enquiries ORDER BY created_at DESC;`.
+
 ## Before launch
 Supply a verified WhatsApp number and owner email, approved still images and Instagram post links, confirmed services/coverage/FAQs, and hosting account details. Confirm publication permission for the two featured wedding recordings. Check the mobile image crop, keyboard navigation, mobile menu, responsive layouts and a real production submission in the deployed preview.

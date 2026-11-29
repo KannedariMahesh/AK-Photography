@@ -14,3 +14,10 @@ run_worker_first = ["/api/*"]
 [vars]
 STUDIO_EMAIL = "maheshkannedari@gmail.com"
 STUDIO_WHATSAPP = "919704610236"
+
+# Save enquiries in D1. Create the table once (see README), then replace the two
+# values below with yours from Cloudflare > Storage & Databases > D1 and uncomment.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "YOUR_DATABASE_NAME"
+# database_id = "YOUR_DATABASE_ID"

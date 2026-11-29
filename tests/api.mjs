@@ -35,3 +35,21 @@ globalThis.fetch = async () => new Response(null, {status:429});
 assert.equal((await send(phone)).status,503);
 assert.equal((await send(payload)).status,503);
 console.log('Passed email and WhatsApp routing, validation, retry keys and delivery failure checks.');
+
+// D1: saved before notifying; saved enquiries succeed even when every notifier fails or is unconfigured.
+const rows = new Map();
+const db = {prepare(sql){return {args:[],bind(...a){this.args=a;return this},
+  async run(){const [reference,key,digest]=this.args;if(rows.has(key))return {meta:{changes:0}};rows.set(key,{reference,digest});return {meta:{changes:1}}},
+  async first(){return rows.get(this.args[0])??null}}}};
+const stored={...payload,key:crypto.randomUUID()};
+globalThis.fetch = async () => new Response(null, {status:500});
+let r = await send(stored,{DB:db});
+assert.equal(r.status,200); assert.equal((await r.json()).reference,'AK-'+stored.key); assert.equal(rows.size,1);
+let notified=0; globalThis.fetch = async () => {notified++; return Response.json({id:'x'})};
+assert.equal((await send(stored,{DB:db,...settings})).status,200); assert.equal(notified,0);
+assert.equal((await send({...stored,name:'Someone else'},{DB:db})).status,409);
+globalThis.fetch = async () => Response.json({id:'x'});
+const broken={prepare(){throw Error('D1 down')}};
+assert.equal((await send({...stored,key:crypto.randomUUID()},{DB:broken})).status,503);
+assert.equal((await send({...stored,key:crypto.randomUUID()},{DB:broken,...settings})).status,200);
+console.log('Passed D1 save-first, duplicate and failure checks.');
