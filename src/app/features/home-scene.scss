@@ -1,0 +1,55 @@
+:host {display:block;position:relative;margin-inline:calc(-1 * clamp(1.25rem,6vw,6rem))}
+.stage {height:100svh;padding:12px;position:relative}
+.frame {position:relative;height:100%;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.layer,.intro,.story-stage {position:absolute;inset:0;width:100%;height:100%;margin:0}
+.layer {pointer-events:none;object-fit:cover}
+.portrait {object-position:52% 55%;translate:calc(var(--pan,0px) * -.35) 0;scale:1.012}
+.garland {object-fit:fill;translate:var(--pan,0px) 0;scale:1.02}
+.rays {background:conic-gradient(from 155deg at 65% -10%,transparent,#ffd79a24 13deg,transparent 21deg,#ffdf9f14 31deg,transparent 43deg);animation:shimmer 8s ease-in-out infinite alternate}
+@keyframes shimmer {to {opacity:.3;transform:translateX(1%)}}
+.shade {background:linear-gradient(0deg,#0b0908e8 0%,#0b09084d 26%,transparent 56%),linear-gradient(90deg,#0c0a08a8,transparent 65%)}
+.copy,.film-strip,.scroll-cue,.pause {position:absolute}
+.copy {left:5.5%;bottom:17%;color:#fff5e4}
+.copy small,.film-strip small,.scroll-cue,.film-strip a {text-transform:uppercase;letter-spacing:.2em;font:600 .65rem/1.4 var(--sans);letter-spacing:.19em}
+.copy small {display:flex;align-items:center;gap:.8rem;color:#ffe2a9}
+.copy b {width:2rem;height:1px;background:currentColor}
+.copy h1 {font:400 clamp(4.7rem,min(8vw,11vh),9rem)/.79 var(--serif);letter-spacing:-.065em;text-transform:uppercase;margin:.24em 0}
+.copy h1 i {font-weight:400;color:var(--gold);letter-spacing:-.09em}
+.copy p {margin:1.4rem 0 0;font:italic clamp(1rem,1.45vw,1.35rem)/1.35 var(--serif);max-width:30ch}
+.film-strip {right:5.5%;bottom:12%;color:var(--ink);text-align:right}
+.film-row {display:flex;gap:.5rem;margin:.65rem 0}
+.film-row button {display:block;width:clamp(65px,7vw,115px);aspect-ratio:1.45;overflow:hidden;position:relative;border:1px solid #fff7;border-radius:9px;padding:0}
+.film-row img {width:100%;height:100%;object-fit:cover;opacity:.7}
+.film-row span {position:absolute;inset:50% auto auto 50%;translate:-50% -50%;border:1px solid #fffa;background:#15100c77;border-radius:50%;width:1.65rem;height:1.65rem;text-align:center}
+.film-row em {position:absolute;left:5px;bottom:2px;color:white;font:.6rem var(--sans)}
+.scroll-cue {left:5.5%;bottom:5%;text-decoration:none}.scroll-cue span {margin-left:.6rem}
+.pause {right:1.5rem;bottom:1.3rem;padding:0;width:38px;height:38px;background:#17120cc9;color:var(--gold);z-index:4}
+.paused * {animation-play-state:paused!important}
+.beach,.bloom,.story-stage {opacity:0}
+.beach {filter:brightness(.45) sepia(.28)}.bloom {background:#fff5d8}
+.story-stage {pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:74px 1rem 1rem;text-align:center}
+.story-stage:not([inert]) {pointer-events:auto}
+.story-stage h2 {font-size:clamp(2.4rem,5vw,5rem);color:var(--ink)}.story-stage i {color:var(--gold)}
+.arc {position:relative;width:100%;height:clamp(160px,45svh,420px);perspective:1000px;touch-action:pan-y}
+.card-slot {position:absolute;left:50%;height:100%;aspect-ratio:3/4;translate:-50% 0;transform:translateX(calc(var(--offset) * 82%)) translateZ(calc(var(--distance) * -90px)) rotateY(calc(var(--offset) * -15deg));opacity:calc(1 - var(--distance) * .21);transition:transform .7s var(--ease),opacity .7s}
+.story-card {position:relative;display:block;overflow:hidden;height:100%;border-radius:17px;border:1px solid #ffffff61;text-align:left;background:var(--glass)}
+.story-card img {height:100%;width:100%;object-fit:cover}
+.story-card span {position:absolute;inset:auto 0 0;padding:2rem 1rem 1rem;background:linear-gradient(transparent,#120c09ef);color:white}
+.story-card strong {display:block;font:1.65rem/1.1 var(--serif)}
+.controls {display:flex;gap:1rem;align-items:center;margin-top:1rem}.controls a,.film-strip a {color:var(--gold)}
+.scroll-target {position:absolute;bottom:40vh;pointer-events:none}
+dialog {width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:clamp(1rem,5vw,5rem);background:#0b0908}
+dialog ak-film {display:block;max-width:min(100%,130vh);margin:1rem auto}
+progress {position:absolute;inset:auto 0 0;width:100%;height:3px;accent-color:var(--gold)}
+@media(max-width:700px){
+ .copy {bottom:31%;left:7%}.copy h1 {font-size:clamp(3.5rem,min(15vw,10vh),5.5rem)}
+ .film-strip {bottom:9%;left:7%;right:auto;text-align:left}.film-row {margin:.25rem 0}.film-row button {width:64px}
+ .scroll-cue {bottom:3%;left:7%}.pause {right:.7rem;bottom:.7rem}
+ .card-slot:not([style*="--distance: 0;"]){visibility:hidden}
+ .garland {opacity:.88}.arc {height:min(42svh,420px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage {height:auto}.frame {overflow:hidden}.intro {position:relative;height:94svh}
+ .layer {height:94svh}.story-stage {opacity:1;position:relative;height:85svh;background:var(--surface);padding-top:2rem}
+ .pause,.scroll-cue,.rays,canvas {display:none}.beach,.bloom {display:none}
+}

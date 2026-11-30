@@ -1,9 +1,9 @@
-<ak-photo-hero heading="Wedding photography in Ongole" description="For the people you love and the day you remember.">
+@if(cinematic){<ak-home-scene/>}@else{<ak-photo-hero heading="Wedding photography in Ongole" description="For the people you love and the day you remember.">
   <a routerLink="/enquire">Check date availability</a>
   <a routerLink="/portfolio">View portfolio</a>
-</ak-photo-hero>
+</ak-photo-hero>}
     <div class="hero-following-content">
-@if(selectedStories.length){
+@if(!cinematic && selectedStories.length){
   <section class="selection" aria-labelledby="selected-stories">
     <div class="journal-heading"><h2 id="selected-stories">Selected <i>stories</i></h2></div>
     <div class="journal-entries">

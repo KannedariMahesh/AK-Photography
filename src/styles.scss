@@ -213,3 +213,4 @@ button,input,select,textarea {background:var(--surface);border-color:var(--line)
 :root {--brand-gradient:var(--glass);--brand-ivory:var(--ink);--brand-gold:var(--gold)}
 @keyframes route-enter {from {opacity:.3;scale:.994} to {opacity:1;scale:1}}
 @media(prefers-reduced-motion:no-preference){main > router-outlet + * {display:block;animation:route-enter .45s var(--ease)}}
+main:has(ak-home-scene) {padding-top:0;max-width:none}
