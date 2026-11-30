@@ -1,4 +1,8 @@
-import { Component, afterRenderEffect, computed, input, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, inject, input, signal } from '@angular/core';
+
+import { addHeroCamera, SceneMotion } from '../core/scene-motion';
+import { BeachClouds } from './beach-clouds';
+import { scene } from '../features/home-scene.config';
 
 const storyPhotos = [
   ['stories/shore-3.jpg', 'Couple embracing on the beach beneath a sweep of clouds'],
@@ -11,10 +15,20 @@ const storyPhotos = [
 
 @Component({
   selector: 'ak-photo-hero',
+  imports: [BeachClouds],
+  host: { '[class.cinematic]': 'cinematic()' },
   template: `
     <section class="banner" aria-label="Studio photo carousel">
-      <img class="scene" [src]="'/images/' + current()[0]" [alt]="current()[1]" fetchpriority="high">
-      <div class="copy">
+      <img class="scene portrait" [src]="'/images/' + current()[0]" [alt]="current()[1]" fetchpriority="high">
+      @if(cinematic()){
+        <div class="rays" aria-hidden="true"></div>
+        <div class="garland">
+          @if(!beachSlide()){<img [src]="garland.src" [srcset]="garland.srcset" sizes="100vw" alt="">}
+        </div>
+        @if(beachSlide()){<ak-beach-clouds [paused]="paused()"/>}
+        <div class="bloom" aria-hidden="true"></div>
+      }
+      <div class="copy intro">
         <small>AK Photography · Ongole</small>
         <h1>{{heading()}}</h1>
         <p>{{description()}}</p>
@@ -49,6 +63,17 @@ const storyPhotos = [
       .copy {padding:1rem}
       button {top:min(33.333cqi,33.333vw)}
     }
+    :host(.cinematic) {position:relative;top:auto;width:auto;margin:0 calc(-1 * clamp(1.25rem,6vw,6rem))}
+    :host(.cinematic) .banner {display:grid;min-height:calc(100svh - var(--chat-clearance,0px));aspect-ratio:auto;margin:0 12px;padding:5rem 3.5rem;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius)}
+    :host(.cinematic) .portrait {position:absolute;height:100%;object-fit:cover}
+    :host(.cinematic) .banner::after {display:block}
+    .rays,.garland,.bloom {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .rays {background:conic-gradient(from 155deg at 65% -10%,transparent,#ffd79a24 13deg,transparent 21deg,#ffdf9f14 31deg,transparent 43deg)}
+    .garland img {display:block;width:100%;height:100%;object-fit:fill}
+    .bloom {background:#fff5d8;opacity:0}
+    .intro {position:relative}
+    .intro:focus-within {opacity:1!important}
+    :host(.cinematic) .previous,:host(.cinematic) .next {top:50%}
     .cycle {top:auto;bottom:.6rem;right:.6rem;transform:none;font-size:1rem}
     .previous {left:clamp(.4rem,2vw,2rem)}
     .next {right:clamp(.4rem,2vw,2rem)}
@@ -56,13 +81,52 @@ const storyPhotos = [
   `
 })
 export class PhotoHero {
+  readonly cinematic = input(false);
+  readonly garland = scene.layers.garland;
+  private readonly motion = inject(SceneMotion);
+  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
   readonly heading = input.required<string>();
   readonly description = input.required<string>();
   readonly paused = signal(matchMedia('(prefers-reduced-motion: reduce)').matches);
   readonly index = signal(0);
   readonly slides = storyPhotos;
   readonly current = computed(() => this.slides[this.index()]);
+  readonly beachSlide = computed(() => this.current()[0].startsWith('stories/shore-'));
   constructor() {
+    const destroy = inject(DestroyRef);
+    afterNextRender(() => {
+      if (!this.cinematic()) return;
+      const media = matchMedia('(prefers-reduced-motion: reduce)');
+      const banner = this.host.querySelector<HTMLElement>('.banner')!;
+      let controller: AbortController | undefined;
+      const update = () => {
+        controller?.abort();
+        if (media.matches) {
+          this.paused.set(true);
+          return;
+        }
+        controller = new AbortController();
+        void this.motion.mount(gsap => {
+          const context = gsap.context(() => {
+            const timeline = gsap.timeline({
+              defaults: { ease: 'none' },
+              scrollTrigger: {
+                trigger: banner, start: 'top top', pin: true,
+                end: () => '+=' + innerHeight, scrub: scene.scrub, invalidateOnRefresh: true
+              }
+            });
+            addHeroCamera(timeline, scene.depth);
+          }, banner);
+          return () => context.revert();
+        }, controller.signal);
+      };
+      update();
+      media.addEventListener('change', update);
+      destroy.onDestroy(() => {
+        controller?.abort();
+        media.removeEventListener('change', update);
+      });
+    });
     afterRenderEffect(onCleanup => {
       if(this.paused()) return;
       const nextIndex = (this.index() + 1) % this.slides.length;

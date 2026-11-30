@@ -9,6 +9,7 @@ $gutter: clamp(1.25rem, 6vw, 6rem);
   --paper: #{$paper}; --ink: #{$ink}; --gold: #e7c994; --clay: #c38b6d;
   --muted: #ccbeae; --surface: #201b17; --line: rgb(247 229 207 / 19%);
   --glass: linear-gradient(145deg, #342a23ec, #171310f5);
+  --logo-glow: 0 0 0 3px #e7c99418, 0 0 18px #e7c99430;
   --radius: 24px; --ease: cubic-bezier(.2,.75,.2,1);
   --serif: #{$serif}; --sans: #{$sans};
 }

@@ -1,5 +1,5 @@
 :host {display:block;position:relative;margin-inline:calc(-1 * clamp(1.25rem,6vw,6rem))}
-.stage {height:100svh;padding:12px;position:relative}
+.stage {height:calc(100svh - var(--chat-clearance,0px));padding:12px;position:relative}
 .frame {position:relative;height:100%;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .layer,.intro,.story-stage {position:absolute;inset:0;width:100%;height:100%;margin:0}
 .layer {pointer-events:none;object-fit:cover}
@@ -26,7 +26,7 @@
 .pause {right:5.5%;top:90px;padding:0;width:38px;height:38px;background:#17120cc9;color:var(--gold);z-index:4}
 .paused * {animation-play-state:paused!important}
 .beach,.bloom,.story-stage {opacity:0}
-.beach {filter:brightness(.45) sepia(.28)}.bloom {background:#fff5d8}
+.beach img {filter:brightness(.45) sepia(.28)}.bloom {background:#fff5d8}
 .story-stage {pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:74px 1rem 1rem;text-align:center}
 .story-stage:not([inert]) {pointer-events:auto}
 .story-stage h2 {font-size:clamp(2.4rem,5vw,5rem);color:var(--ink)}.story-stage i {color:var(--gold)}

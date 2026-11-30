@@ -1,10 +1,11 @@
 import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, afterRenderEffect, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SceneMotion } from '../core/scene-motion';
+import { addHeroCamera, SceneMotion } from '../core/scene-motion';
+import { BeachClouds } from '../shared/beach-clouds';
 import { FilmCard } from '../shared/cards';
 import { scene } from './home-scene.config';
 
-@Component({ selector:'ak-home-scene', imports:[RouterLink, FilmCard], templateUrl:'./home-scene.html', styleUrl:'./home-scene.scss' })
+@Component({ selector:'ak-home-scene', imports:[RouterLink, FilmCard, BeachClouds], templateUrl:'./home-scene.html', styleUrl:'./home-scene.scss' })
 export class HomeScene {
   readonly scene = scene;
   readonly active = signal(0);
@@ -52,13 +53,8 @@ export class HomeScene {
               const step = Math.floor(Math.max(0,progress-.66)*14);
               if(step !== last){this.move(step-last);last=step}
             }});
-            tl.to('.intro',{opacity:0,y:-45,duration:.22},0)
-              .to('.garland',{scale:scene.depth.garland,opacity:0,duration:.5},0)
-              .to('.portrait',{scale:scene.depth.portrait,duration:.55},0)
-              .to('.rays',{scale:scene.depth.rays,duration:.48},0)
-              .to('.bloom',{opacity:.95,duration:.14},.35)
+            addHeroCamera(tl, scene.depth)
               .to('.beach',{opacity:1,duration:.18},.46)
-              .to('.bloom',{opacity:0,duration:.17},.49)
               .fromTo('.story-stage',{opacity:0,y:25},{opacity:1,y:0,duration:.15,ease:scene.ease},.51)
               .to({}, {duration:.34},.66);
           },stage);

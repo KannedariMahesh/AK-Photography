@@ -19,3 +19,18 @@ export class SceneMotion {
     });
   }
 }
+
+// Both the home sequence and the collection heroes use this camera move.
+// Each caller owns the pin and can add its own transition at the bloom peak.
+export function addHeroCamera(
+  timeline: gsap.core.Timeline,
+  depth: { portrait: number; garland: number; rays: number }
+) {
+  return timeline
+    .to('.intro', { opacity: 0, y: -45, duration: .22 }, 0)
+    .to('.garland', { scale: depth.garland, opacity: 0, duration: .5 }, 0)
+    .to('.portrait', { scale: depth.portrait, duration: .55 }, 0)
+    .to('.rays', { scale: depth.rays, duration: .48 }, 0)
+    .to('.bloom', { opacity: .95, duration: .14 }, .35)
+    .to('.bloom', { opacity: 0, duration: .17 }, .49);
+}

@@ -21,7 +21,7 @@ import { FilmCard } from '../shared/cards';
             </div>
           </article>
     </ng-template>
-    <ak-photo-hero heading="Video collections" description="Wedding films, pre-wedding songs and family celebrations from Ongole.">
+    <ak-photo-hero [cinematic]="true" heading="Video collections" description="Wedding films, pre-wedding songs and family celebrations from Ongole.">
       <a href="/films#selected-films" (click)="$event.preventDefault(); selected.focus(); selected.scrollIntoView()">Explore films ↓</a>
       <a [href]="channel">Watch on YouTube ↗</a>
     </ak-photo-hero>

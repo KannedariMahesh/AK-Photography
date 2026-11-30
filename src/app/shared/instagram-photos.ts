@@ -2,7 +2,7 @@ import { Component, DestroyRef, computed, inject, input, signal, viewChild, Elem
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { VideoPlayback } from './video-playback';
 import { PhotoFullscreen } from './photo-fullscreen';
-import { studio } from '../content/studio';
+import { studio, homeStories, portfolioStories } from '../content/studio';
 
 import { instagramPreview } from '../content/instagram-preview';
 
@@ -27,6 +27,35 @@ function postTime(post: InstagramPhoto): number {
   return Number(id >> 23n) + 1314220021721;
 }
 
+function photosAcrossAlbums(posts: readonly InstagramPhoto[]): InstagramPhoto[] {
+  const albums = new Map<string, InstagramPhoto[]>();
+  for (const post of posts) {
+    if (post.kind === 'VIDEO') continue;
+    const key = post.url.split(/[?#]/)[0].replace(/\/$/, '');
+    const album = albums.get(key);
+    if (album) album.push(post);
+    else albums.set(key, [post]);
+  }
+
+  // The bundled feed contains fewer than eight photo albums. Fill the preview
+  // with other published studio shoots before showing a second frame from any album.
+  for (const story of [...homeStories, ...portfolioStories]) {
+    if (albums.size >= 8) break;
+    if (!story.albumCode || !story.photos.length) continue;
+    const url = 'https://www.instagram.com/p/' + story.albumCode;
+    if (!albums.has(url)) {
+      const cover = story.photos[0];
+      albums.set(url, [{ image: cover.image, caption: cover.alt, url: url + '/', kind: 'IMAGE' }]);
+    }
+  }
+
+  const rounds: InstagramPhoto[][] = [];
+  for (const album of albums.values()) {
+    album.forEach((photo, index) => (rounds[index] ??= []).push(photo));
+  }
+  return rounds.flat();
+}
+
 @Component({
   selector: 'ak-instagram-photos',
   imports: [PhotoFullscreen],
@@ -40,7 +69,7 @@ function postTime(post: InstagramPhoto): number {
               (click)="selectFilter(filter)">{{filter}}</button>
           }
         </div>
-        <div class="prints" id="instagram-collections">
+        <div class="prints" [class.preview-grid]="!collection()" id="instagram-collections">
           @for (post of visiblePhotos(); track post.id || post.image) {
             <div class="print">
               @if(post.kind === 'VIDEO'){
@@ -64,7 +93,7 @@ function postTime(post: InstagramPhoto): number {
           }
         </div>
         @if (visiblePhotos().length < filteredPhotos().length) {
-          <button class="more" type="button" aria-controls="instagram-collections" (click)="limit.set(limit() + batchSize)">Show more collections</button>
+          <button class="more" type="button" aria-controls="instagram-collections" (click)="extraCards.update(addBatch)">Show more collections</button>
         }
       }
       <dialog photoFullscreen #full="photoFullscreen" #player class="player" aria-label="Wedding video" (close)="active.set(null)">
@@ -114,6 +143,18 @@ function postTime(post: InstagramPhoto): number {
     .prints {display:flex;flex-wrap:wrap;--tile:20%;gap:8px}
     .print {flex:1 0 var(--tile);min-width:0;position:relative;display:block;overflow:hidden}
     .print img {display:block;width:100%;height:var(--tile-height,20cqi);object-fit:cover;transition:transform .35s}
+    .preview-grid {
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.5rem,1vw,1rem);
+      padding-inline:clamp(.75rem,2vw,2rem);grid-auto-rows:clamp(9rem,18vw,19rem)
+    }
+    .preview-grid .print {border-radius:1rem;border:1px solid var(--line)}
+    .preview-grid .print:nth-child(8n + 1),.preview-grid .print:nth-child(8n) {grid-column:span 2}
+    .preview-grid .print > a:first-child,.preview-grid .video-tile,.preview-grid img {display:block;height:100%}
+    .preview-grid .empty {grid-column:1/-1}
+    @media(max-width:760px) {
+      .preview-grid {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(8.5rem,42vw,16rem)}
+      .preview-grid .print:nth-child(8n + 1),.preview-grid .print:nth-child(8n) {grid-column:auto}
+    }
     .print:hover img,.print:focus-visible img {transform:scale(1.035)}
     .instagram-icon,.play {position:absolute;display:grid;place-items:center;color:white;background:#182028bb;border-radius:50%}
     .instagram-icon {right:.45rem;top:.45rem;width:40px;height:40px}
@@ -150,20 +191,23 @@ export class InstagramPhotos {
   readonly filterChoice = signal<(typeof this.filters)[number] | null>(null);
   readonly selectedFilter = computed(() => this.filterChoice() ?? 'Recent');
   readonly batchSize = 12;
-  readonly limit = signal(this.batchSize);
+  readonly extraCards = signal(0);
+  readonly addBatch = (count: number) => count + this.batchSize;
+  readonly limit = computed(() => (this.collection() ? this.batchSize : 8) + this.extraCards());
   readonly visiblePhotos = computed(() => this.filteredPhotos().slice(0, this.limit()));
 
   selectFilter(filter: (typeof this.filters)[number]) {
     if (filter === this.selectedFilter()) return;
     this.filterChoice.set(filter);
-    this.limit.set(this.batchSize);
+    this.extraCards.set(0);
   }
 
   readonly filteredPhotos = computed(() => {
     const posts = this.photos();
 
     const filter = this.selectedFilter();
-    if (filter !== 'Recent') return posts.filter(post => (filter === 'Videos') === (post.kind === 'VIDEO'));
+    if (filter === 'Photos') return photosAcrossAlbums(posts);
+    if (filter === 'Videos') return posts.filter(post => post.kind === 'VIDEO');
     const unique = new Map<string, InstagramPhoto>();
     for (const post of posts) {
       if (!unique.has(post.url)) unique.set(post.url, post);

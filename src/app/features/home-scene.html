@@ -1,8 +1,8 @@
 <div class="stage" [class.paused]="paused()">
   <div class="frame">
-    <picture><source media="(max-width:700px)" [srcset]="scene.layers.portrait.small"><img class="layer portrait" [src]="scene.layers.portrait.src" [srcset]="scene.layers.portrait.srcset" sizes="100vw" fetchpriority="high" alt="A couple standing beneath a canopy of palms" (load)="loaded.set(true)" (error)="loaded.set(true)"></picture>
+    <img class="layer portrait" [src]="scene.layers.portrait.src" [srcset]="scene.layers.portrait.srcset" sizes="max(108vw, 162vh)" fetchpriority="high" alt="A couple standing beneath a canopy of palms" (load)="loaded.set(true)" (error)="loaded.set(true)">
     <div class="layer rays"></div>
-    <picture><source media="(max-width:700px)" [srcset]="scene.layers.garland.small"><img class="layer garland" alt="" [src]="scene.layers.garland.src" [srcset]="scene.layers.garland.srcset" sizes="100vw"></picture>
+    <img class="layer garland" alt="" [src]="scene.layers.garland.src" [srcset]="scene.layers.garland.srcset" sizes="100vw">
     <div class="layer petals" aria-hidden="true">@for(petal of scene.petals;track $index){<b [style.left.%]="petal.x" [style.animation-delay.s]="petal.delay"></b>}</div>
     <div class="layer shade"></div>
     <canvas class="layer" aria-hidden="true"></canvas>
@@ -20,7 +20,7 @@
       </div><a routerLink="/films">Watch the collection ↗</a></div>
       <a class="scroll-cue" href="#story-collection" (click)="$event.preventDefault(); explore()">↓ <span>Scroll to explore</span></a>
     </div>
-    <img class="layer beach" alt="" [attr.src]="loadStories() ? scene.layers.beach.src : null" [attr.srcset]="loadStories() ? scene.layers.beach.srcset : null" sizes="100vw">
+    <div class="layer beach"><img class="layer" alt="" [attr.src]="loadStories() ? scene.layers.beach.src : null" [attr.srcset]="loadStories() ? scene.layers.beach.srcset : null" sizes="max(100vw, 147vh)"><ak-beach-clouds [paused]="paused() || !showingStories()"/></div>
     <div class="layer bloom"></div>
     <section id="story-collection" class="story-stage" [attr.inert]="!showingStories() && !reduced() ? '' : null" aria-label="Selected stories" (keydown.arrowLeft)="arrow($event,-1)" (keydown.arrowRight)="arrow($event,1)">
       <h2 tabindex="-1">{{scene.storiesTitle[0]}} <i>{{scene.storiesTitle[1]}}</i></h2>

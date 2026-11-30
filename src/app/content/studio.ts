@@ -6,7 +6,7 @@ const photographyServices = [
 
 export const studio = {
     name: 'AK Photography', location: 'Ongole, Andhra Pradesh', headline: 'Photography in Ongole',
-    established: 2010, phone: '+919963716293', phoneDisplay: '+91 99637 16293',
+    established: 2010, phone: '+918297272636', phoneDisplay: '+91 8297272636',
     photographyServices,
     awards: [] as { state: string; title: string; issuer: string; year: number; badge?: string }[],
     introduction: 'For the big celebrations and the quiet moments in between.',

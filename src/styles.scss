@@ -194,10 +194,11 @@ ak-photo-hero .actions a:first-child {background:#ffc054;color:#26180e}
 /* Shared cinematic frame */
 body { container-type: normal; color-scheme:dark }
 ak-header { position:fixed; inset:12px 12px auto; border-radius:24px 24px 0 0; background:linear-gradient(#100e0bf5,#100e0bbd); backdrop-filter:blur(14px) }
-ak-header header { min-height:70px; position:relative; border:1px solid var(--line); border-radius:inherit; padding-inline:clamp(1rem,3vw,3rem) }
-ak-header .brand { padding:0; background:none; border:0; box-shadow:none }
-ak-header .brand img { width:48px; filter:grayscale(1) sepia(.25); border:0; box-shadow:none }
-ak-header .brand span { display:none }
+ak-header header { min-height:88px; position:relative; border:1px solid var(--line); border-radius:inherit; padding-inline:clamp(1rem,3vw,3rem) }
+ak-header .brand { width:fit-content; gap:.75rem; padding:0; background:none; border:0; box-shadow:none }
+ak-header .brand img { width:76px; height:76px; flex:none; border:1px solid var(--gold); box-shadow:var(--logo-glow) }
+ak-header .brand:focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+ak-header .brand span { display:none; color:var(--ink); text-shadow:none; font:600 clamp(1rem,4vw,1.35rem)/1.1 var(--serif) }
 ak-header nav a,ak-header nav .navcta,.menu {font:600 .65rem/1.25 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
 ak-header nav .navcta {background:transparent;padding:0;border-radius:0}
 ak-header nav .navcta svg {display:none}
@@ -205,7 +206,13 @@ ak-header nav .navcta svg {display:none}
  ak-header .brand {position:absolute;left:50%;transform:translateX(-50%);z-index:1}
  ak-header nav {width:100%;gap:2rem} ak-header nav a:nth-child(4){margin-left:auto}
 }
-@media(max-width:75rem){ak-header header {min-height:62px} ak-header nav {border-color:var(--line)}}
+@media(max-width:75rem){
+ ak-header header {min-height:76px;padding-block:.4rem}
+ ak-header .brand img {width:62px;height:62px}
+ ak-header .brand span {display:inline}
+ ak-header nav {border-color:var(--line)}
+}
+@media(max-width:23rem){ak-header .brand {gap:.45rem} ak-header .brand span {white-space:normal}}
 main {padding-top:clamp(7rem,10vw,10rem)}
 button,input,select,textarea {background:var(--surface);border-color:var(--line)}
 :focus-visible {outline-color:var(--gold)}
@@ -236,3 +243,14 @@ main :is(.album-frame,.journal-photo,.film-frame,.spread,.thumb,.shoot-card,.ban
 }
 @keyframes header-pan {from{transform:translateY(-4%)}to{transform:translateY(4%)}}
 main {min-height:100svh}
+main:has(ak-photo-hero.cinematic) {padding-top:12px;max-width:none;overflow-x:clip}
+
+@media(max-width:75rem) {
+  :root {
+    --chat-bottom: max(.75rem, env(safe-area-inset-bottom));
+    --chat-clearance: calc(var(--chat-bottom) + 3.75rem);
+    scroll-padding-bottom:var(--chat-clearance);
+  }
+  ak-root {padding-bottom:var(--chat-clearance)}
+  ak-header .menu {min-height:44px}
+}

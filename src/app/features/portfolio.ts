@@ -11,7 +11,7 @@ import { InstagramPhotos } from '../shared/instagram-photos';
 @Component({
   imports: [PinnedSelection, PhotoHero, RouterLink, StoryCard, InstagramPhotos, PortfolioAlbums],
   template: `
-    <ak-photo-hero heading="The wedding archive" description="Wedding celebrations, quiet portraits and stories for two.">
+    <ak-photo-hero [cinematic]="true" heading="The wedding archive" description="Wedding celebrations, quiet portraits and stories for two.">
       <a href="/portfolio#selected-albums" (click)="exploreStories($event, selectedAlbums)">Explore stories ↓</a>
       <a routerLink="/enquire">Check availability</a>
     </ak-photo-hero>

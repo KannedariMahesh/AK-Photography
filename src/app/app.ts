@@ -54,11 +54,27 @@ class Header {
       </footer>`,
     styles: `
       .developer-credit {display:grid;gap:.65rem;justify-items:center;margin:2rem -1rem 0;padding:1.25rem clamp(1rem,4vw,4rem);background:var(--page-background);color:#222938;text-align:center;font-size:.9rem;line-height:1.5}
-      .developer-brand {display:flex;justify-content:center}
-      .developer-brand img {display:block}
+      .developer-brand {
+        position:relative;display:grid;place-items:center;width:clamp(90px,7.65vw,107px);aspect-ratio:1;
+        margin:.6rem 0;border:1px solid var(--gold);border-radius:50%;
+        background:radial-gradient(circle at 45% 35%,#fffaf0,#ead9c1);
+        box-shadow:var(--logo-glow)
+      }
+      .developer-brand img {display:block;width:70%;height:auto}
+      @media(prefers-reduced-motion:no-preference) {
+        .developer-brand::after {
+          content:'';position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+          box-shadow:0 0 12px 2px var(--gold);animation:mm-glow 4s ease-in-out infinite alternate
+        }
+      }
+      @keyframes mm-glow {from {opacity:.08} to {opacity:.38}}
       .developer-credit p {margin:0}
       .developer-credit .copyright {width:100%;padding-top:1.25rem;border-top:1px solid #d8d5cb;font-weight:650;letter-spacing:.025em}
       .developer-contact {display:flex;justify-content:center;flex-wrap:wrap;gap:.15rem .85rem;margin-top:.25rem}
+      @media(max-width:760px) {
+        .developer-contact {flex-direction:column;align-items:center;gap:0}
+        .developer-contact a {display:inline-flex;align-items:center;min-height:44px}
+      }
       .studio-footer {
         display:block;max-width:none;text-align:center;color:#362e24;
         padding:clamp(2.5rem,6vw,5rem) 1rem 0;
@@ -95,8 +111,18 @@ class Header {
       .photography-services h3 {margin:0 0 1rem;color:#572c48;font-size:clamp(1.8rem,3vw,2.7rem)}
       .photography-services ul {columns:3 15rem;column-gap:2rem;margin:0;padding:0;list-style:none}
       .photography-services li {break-inside:avoid;border-bottom:1px solid #d9cdbb}
-      .photography-services a {display:block;padding:.8rem .4rem;color:#392e34;font-weight:600;text-decoration:none}
-      .photography-services a:is(:hover,:focus-visible) {background:#f0e5dc;color:#572c48;text-decoration:underline;text-underline-offset:.22em}
+      .photography-services a {position:relative;display:block;padding:.8rem .4rem;color:#392e34;font-weight:600;text-decoration:none}
+      .photography-services a::after {
+        content:'';position:absolute;left:.4rem;bottom:.5rem;width:2rem;border-bottom:1px solid currentColor;
+        transform:scaleX(0);transform-origin:left
+      }
+      .photography-services a:focus-visible::after {transform:scaleX(1)}
+      @media(hover:hover) {
+        .photography-services a:hover::after {transform:scaleX(1)}
+      }
+      @media(prefers-reduced-motion:no-preference) {
+        .photography-services a::after {transition:transform .25s var(--ease)}
+      }
       .awards{margin:2rem 1rem 0}.awards div{display:grid;justify-items:center}.awards img{object-fit:contain}
       .studio-footer,.studio-details,.developer-credit {background:var(--paper);color:var(--ink);border-color:var(--line)}
       .studio-details::before {background:linear-gradient(90deg,#100c09dd,#15100ce0),url('/images/stories/shore-3.jpg') center/cover}
