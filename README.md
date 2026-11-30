@@ -43,3 +43,9 @@ Every valid enquiry is written to the `enquiries` table before email or WhatsApp
 
 ## Before launch
 Supply a verified WhatsApp number and owner email, approved still images and Instagram post links, confirmed services/coverage/FAQs, and hosting account details. Confirm publication permission for the two featured wedding recordings. Check the mobile image crop, keyboard navigation, mobile menu, responsive layouts and a real production submission in the deployed preview.
+
+## Cinematic redesign baseline
+
+Before the redesign, the production build and postbuild passed. Angular estimated 85.58 kB initial transfer (308.87 kB raw). The API suite passed notification routing, validation, retries, duplicate submissions and D1 failure handling.
+
+Regression checklist: home, portfolio filters and Instagram albums, story deep links and keyboard/swipe lightbox, films and click-to-load player, about, reviews and FAQ, enquiry fields and delivery states, Instagram preview fallback, contact and footer links, route metadata, skip link and mobile navigation.
