@@ -235,3 +235,4 @@ main :is(.album-frame,.journal-photo,.film-frame,.spread,.thumb,.shoot-card,.ban
  }
 }
 @keyframes header-pan {from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+main {min-height:100svh}

@@ -1,8 +1,9 @@
 <div class="stage" [class.paused]="paused()">
   <div class="frame">
-    <img class="layer portrait" [src]="scene.layers.portrait.src" [srcset]="scene.layers.portrait.srcset" sizes="100vw" fetchpriority="high" alt="A couple standing beneath a canopy of palms" (load)="loaded.set(true)" (error)="loaded.set(true)">
+    <picture><source media="(max-width:700px)" [srcset]="scene.layers.portrait.small"><img class="layer portrait" [src]="scene.layers.portrait.src" [srcset]="scene.layers.portrait.srcset" sizes="100vw" fetchpriority="high" alt="A couple standing beneath a canopy of palms" (load)="loaded.set(true)" (error)="loaded.set(true)"></picture>
     <div class="layer rays"></div>
-    <img class="layer garland" alt="" [src]="scene.layers.garland.src" [srcset]="scene.layers.garland.srcset" sizes="100vw">
+    <picture><source media="(max-width:700px)" [srcset]="scene.layers.garland.small"><img class="layer garland" alt="" [src]="scene.layers.garland.src" [srcset]="scene.layers.garland.srcset" sizes="100vw"></picture>
+    <div class="layer petals" aria-hidden="true">@for(petal of scene.petals;track $index){<b [style.left.%]="petal.x" [style.animation-delay.s]="petal.delay"></b>}</div>
     <div class="layer shade"></div>
     <canvas class="layer" aria-hidden="true"></canvas>
     <div class="intro" [attr.inert]="showingStories() ? '' : null">
@@ -17,17 +18,17 @@
           </button>
         }
       </div><a routerLink="/films">Watch the collection ↗</a></div>
-      <a class="scroll-cue" href="#story-collection" (click)="$event.preventDefault(); goStories.scrollIntoView({block:'start'})">↓ <span>Scroll to explore</span></a>
+      <a class="scroll-cue" href="#story-collection" (click)="$event.preventDefault(); explore()">↓ <span>Scroll to explore</span></a>
     </div>
-    <img class="layer beach" alt="" [src]="scene.layers.beach.src" [srcset]="scene.layers.beach.srcset" sizes="100vw">
+    <img class="layer beach" alt="" [attr.src]="loadStories() ? scene.layers.beach.src : null" [attr.srcset]="loadStories() ? scene.layers.beach.srcset : null" sizes="100vw">
     <div class="layer bloom"></div>
-    <section id="story-collection" class="story-stage" [attr.inert]="!showingStories() && !reduced ? '' : null" aria-label="Selected stories" (keydown.arrowLeft)="move(-1)" (keydown.arrowRight)="move(1)">
-      <h2>Stories worth <i>revisiting</i></h2>
+    <section id="story-collection" class="story-stage" [attr.inert]="!showingStories() && !reduced() ? '' : null" aria-label="Selected stories" (keydown.arrowLeft)="arrow($event,-1)" (keydown.arrowRight)="arrow($event,1)">
+      <h2 tabindex="-1">{{scene.storiesTitle[0]}} <i>{{scene.storiesTitle[1]}}</i></h2>
       <div class="arc" (pointerdown)="down($event)" (pointerup)="up($event)">
         @for(s of scene.stories;track s.slug;let i=$index){
-          <div class="card-slot" [style.--offset]="offset(i)" [style.--distance]="offset(i) < 0 ? -offset(i) : offset(i)" [style.z-index]="10-(offset(i)<0?-offset(i):offset(i))">
-            <a class="story-card" [routerLink]="['/portfolio',s.slug]" (click)="preventDragClick($event)" [attr.tabindex]="offset(i)===0?0:-1">
-              <img draggable="false" [src]="s.photos[0].image" [alt]="s.photos[0].alt" loading="lazy"><span><small>✧ &nbsp; {{s.category}}</small><strong>{{s.title}}</strong></span>
+          <div class="card-slot" [class.current-card]="offset(i)===0" [style.--offset]="offset(i)" [style.--distance]="offset(i) < 0 ? -offset(i) : offset(i)" [style.z-index]="10-(offset(i)<0?-offset(i):offset(i))">
+            <a class="story-card" [routerLink]="['/portfolio',s.slug]" [attr.tabindex]="offset(i)===0?0:-1">
+              <img draggable="false" [attr.src]="loadStories() ? s.photos[0].image : null" [alt]="s.photos[0].alt" loading="lazy"><span><small>✧ &nbsp; {{s.category}}</small><strong>{{s.title}}</strong></span>
             </a>
           </div>
         }
@@ -38,7 +39,7 @@
     @if(!loaded()){<progress aria-label="Loading photograph"></progress>}
   </div>
 </div>
-<div #goStories class="scroll-target"></div>
+
 <dialog #player (close)="film.set(null)" aria-label="Studio film" data-lenis-prevent><button autofocus (click)="player.close()">Close ×</button>
-  @if(film();as index){<ak-film [film]="scene.films[index].film"/>}@else if(film()===0){<ak-film [film]="scene.films[0].film"/>}
+  @if(film() !== null){<ak-film [film]="scene.films[film()!].film"/>}
 </dialog>

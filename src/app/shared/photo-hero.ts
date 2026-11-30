@@ -22,6 +22,7 @@ const storyPhotos = [
       </div>
       <button class="previous" type="button" aria-label="Previous photo" (click)="move(-1)">‹</button>
       <button class="next" type="button" aria-label="Next photo" (click)="move(1)">›</button>
+      <button class="cycle" type="button" [attr.aria-label]="paused() ? 'Play slideshow' : 'Pause slideshow'" (click)="paused.set(!paused())">{{paused() ? '▷' : 'Ⅱ'}}</button>
       <span class="position" aria-live="off">Photo {{index()+1}} of {{slides.length}} · {{current()[1]}}</span>
     </section>
   `,
@@ -48,6 +49,7 @@ const storyPhotos = [
       .copy {padding:1rem}
       button {top:min(33.333cqi,33.333vw)}
     }
+    .cycle {top:auto;bottom:.6rem;right:.6rem;transform:none;font-size:1rem}
     .previous {left:clamp(.4rem,2vw,2rem)}
     .next {right:clamp(.4rem,2vw,2rem)}
     .position {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -56,11 +58,13 @@ const storyPhotos = [
 export class PhotoHero {
   readonly heading = input.required<string>();
   readonly description = input.required<string>();
+  readonly paused = signal(matchMedia('(prefers-reduced-motion: reduce)').matches);
   readonly index = signal(0);
   readonly slides = storyPhotos;
   readonly current = computed(() => this.slides[this.index()]);
   constructor() {
     afterRenderEffect(onCleanup => {
+      if(this.paused()) return;
       const nextIndex = (this.index() + 1) % this.slides.length;
       const timer = window.setTimeout(() => this.index.set(nextIndex), 5000);
       onCleanup(() => window.clearTimeout(timer));

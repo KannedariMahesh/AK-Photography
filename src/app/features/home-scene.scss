@@ -23,7 +23,7 @@
 .film-row span {position:absolute;inset:50% auto auto 50%;translate:-50% -50%;border:1px solid #fffa;background:#15100c77;border-radius:50%;width:1.65rem;height:1.65rem;text-align:center}
 .film-row em {position:absolute;left:5px;bottom:2px;color:white;font:.6rem var(--sans)}
 .scroll-cue {left:5.5%;bottom:5%;text-decoration:none}.scroll-cue span {margin-left:.6rem}
-.pause {right:1.5rem;bottom:1.3rem;padding:0;width:38px;height:38px;background:#17120cc9;color:var(--gold);z-index:4}
+.pause {right:5.5%;top:90px;padding:0;width:38px;height:38px;background:#17120cc9;color:var(--gold);z-index:4}
 .paused * {animation-play-state:paused!important}
 .beach,.bloom,.story-stage {opacity:0}
 .beach {filter:brightness(.45) sepia(.28)}.bloom {background:#fff5d8}
@@ -37,15 +37,15 @@
 .story-card span {position:absolute;inset:auto 0 0;padding:2rem 1rem 1rem;background:linear-gradient(transparent,#120c09ef);color:white}
 .story-card strong {display:block;font:1.65rem/1.1 var(--serif)}
 .controls {display:flex;gap:1rem;align-items:center;margin-top:1rem}.controls a,.film-strip a {color:var(--gold)}
-.scroll-target {position:absolute;bottom:40vh;pointer-events:none}
+
 dialog {width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:clamp(1rem,5vw,5rem);background:#0b0908}
 dialog ak-film {display:block;max-width:min(100%,130vh);margin:1rem auto}
 progress {position:absolute;inset:auto 0 0;width:100%;height:3px;accent-color:var(--gold)}
 @media(max-width:700px){
- .copy {bottom:31%;left:7%}.copy h1 {font-size:clamp(3.5rem,min(15vw,10vh),5.5rem)}
+ .copy {top:18%;bottom:auto;left:7%}.copy h1 {font-size:clamp(3.5rem,min(15vw,10vh),5.5rem)}
  .film-strip {bottom:9%;left:7%;right:auto;text-align:left}.film-row {margin:.25rem 0}.film-row button {width:64px}
- .scroll-cue {bottom:3%;left:7%}.pause {right:.7rem;bottom:.7rem}
- .card-slot:not([style*="--distance: 0;"]){visibility:hidden}
+ .scroll-cue {bottom:3%;left:7%}.pause {right:.7rem;top:78px}
+ .card-slot:not(.current-card){visibility:hidden}
  .garland {opacity:.88}.arc {height:min(42svh,420px)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -53,3 +53,11 @@ progress {position:absolute;inset:auto 0 0;width:100%;height:3px;accent-color:va
  .layer {height:94svh}.story-stage {opacity:1;position:relative;height:85svh;background:var(--surface);padding-top:2rem}
  .pause,.scroll-cue,.rays,canvas {display:none}.beach,.bloom {display:none}
 }
+.petals b {position:absolute;top:0;width:8px;height:5px;border-radius:75% 12% 70% 18%;background:linear-gradient(45deg,#cc7e32,#ffe6a6);animation:petal-drift 14s linear infinite}
+@keyframes petal-drift {0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}15%,75%{opacity:.6}100%{transform:translate3d(4vw,89vh,0) rotate(230deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .current-card .story-card:hover {transform:perspective(700px) rotateY(var(--tilt,0deg)) translateY(-5px);box-shadow:0 0 28px #e5c28c38}
+ .current-card:not(:hover) .story-card {animation:story-float 5s ease-in-out infinite alternate}
+}
+@keyframes story-float {to {translate:0 -4px}}

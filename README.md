@@ -49,3 +49,19 @@ Supply a verified WhatsApp number and owner email, approved still images and Ins
 Before the redesign, the production build and postbuild passed. Angular estimated 85.58 kB initial transfer (308.87 kB raw). The API suite passed notification routing, validation, retries, duplicate submissions and D1 failure handling.
 
 Regression checklist: home, portfolio filters and Instagram albums, story deep links and keyboard/swipe lightbox, films and click-to-load player, about, reviews and FAQ, enquiry fields and delivery states, Instagram preview fallback, contact and footer links, route metadata, skip link and mobile navigation.
+
+### Home scene configuration
+
+Edit `src/app/features/home-scene.config.ts`. Set `enabled` to false to restore the previous home hero and selected-story grid. The configuration supplies the headline, caption, story and film selections, image URLs, desktop widths, foreground petal positions, zoom factors and easing. A scrollScreens value of 3 adds three viewport heights of pinned travel to the initial viewport. Scrub controls how quickly motion catches up with scrolling. Increase the garland depth factor for a faster foreground push.
+
+The responsive WebPs are in `public/images/scene`. Each layer has a full image and a 640 px small variant. Preserve alpha when replacing the garland, keep the centre opening clear and update each width descriptor to match the new image. The garden portrait is 1086 px wide and can look soft on a large display during the push-in. The beach is 2258 px wide. The story cards read covers and accessible descriptions from `homeStories` in `src/app/content/studio.ts`.
+
+GSAP, ScrollTrigger and Lenis load with the animated home route. Three.js dust is limited to larger fine-pointer devices with six or more reported CPU threads. Reduced motion presents the hero and story cards as successive sections and removes automatic motion. The pause button stops ambient motion and automatic story rotation.
+
+### Redesign verification
+
+The final production build and postbuild passed, as did `node tests/api.mjs`. Estimated initial transfer was 86.66 kB (312.84 kB raw). Angular enforces a 330 kB initial raw warning budget and a 350 kB error budget. On capable desktops the optional particle chunk costs around 110 kB estimated transfer.
+
+Chrome exercised all seven route patterns on a local Wrangler Worker, including direct story navigation, opening the lightbox, filtering the portfolio, opening a film, FAQ expansion, mobile navigation and reduced-motion switching. Submitting the enquiry form saved a test record in a temporary local D1 database and displayed its reference.
+
+Mobile Lighthouse performance measurements against that local Worker were 81 for home, 97 for portfolio, 96 for a story, 99 for films, 99 for about, 100 for reviews and 100 for enquiry. These are simulated mobile results. Physical Android over mobile data, production notification delivery and external video playback were not verified.

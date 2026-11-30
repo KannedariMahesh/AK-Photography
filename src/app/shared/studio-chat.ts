@@ -18,8 +18,8 @@ import { Component } from '@angular/core';
   styles: `
     :host {--edge:max(1rem,env(safe-area-inset-right));--bottom:max(1rem,env(safe-area-inset-bottom))}
     .launcher,#studio-chat a {background:var(--brand-gradient);color:var(--brand-ivory);font-weight:600;box-shadow:inset 0 1px 0 #ffffff50,0 4px 0 #32192a,0 8px 18px #31182838}
-    .launcher {position:fixed;right:var(--edge);bottom:var(--bottom);z-index:20;display:flex;align-items:center;gap:.45rem;min-height:46px;padding:.6rem 1rem;border:1px solid #ad7594;border-radius:2rem}
-    #studio-chat {position:fixed;inset:auto var(--edge) calc(var(--bottom) + 3.5rem) auto;margin:0;width:min(19rem,calc(100% - 2rem));padding:1.25rem;background:linear-gradient(140deg,#fffdf8,#f5e7d5);color:#372535;border:1px solid #d7bd9a;border-radius:1rem;box-shadow:inset 0 2px 0 #fff,0 4px 0 #cbb08d,0 7px 0 #ad9075,0 14px 30px #31182838;transform-origin:bottom right}
+    .launcher {position:fixed;right:var(--edge);bottom:var(--bottom);z-index:20;display:flex;align-items:center;gap:.45rem;min-height:46px;padding:.6rem 1rem;border:1px solid var(--line);border-radius:2rem}
+    #studio-chat {position:fixed;inset:auto var(--edge) calc(var(--bottom) + 3.5rem) auto;margin:0;width:min(19rem,calc(100% - 2rem));padding:1.25rem;background:var(--glass);color:var(--ink);border:1px solid #d7bd9a;border-radius:1rem;box-shadow:0 14px 30px #0007;transform-origin:bottom right}
     .launcher svg {color:var(--brand-gold);filter:drop-shadow(0 1px 1px #351329)}
     @media(prefers-reduced-motion:no-preference){
       .launcher,#studio-chat a {transition:transform .16s ease}

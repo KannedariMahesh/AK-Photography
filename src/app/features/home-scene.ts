@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, afterRenderEffect, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SceneMotion } from '../core/scene-motion';
 import { FilmCard } from '../shared/cards';
@@ -12,24 +12,32 @@ export class HomeScene {
   readonly showingStories = signal(false);
   readonly film = signal<number | null>(null);
   readonly loaded = signal(false);
+  private readonly filmCard = viewChild(FilmCard);
   private pointerX = 0;
   private dragged = false;
   private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
   private readonly motion = inject(SceneMotion);
   private readonly zone = inject(NgZone);
   private readonly abort = new AbortController();
-  private media = matchMedia('(prefers-reduced-motion: reduce)');
+  private readonly media = matchMedia('(prefers-reduced-motion: reduce)');
+
+  readonly reduced = signal(this.media.matches);
+  readonly loadStories = signal(this.media.matches);
 
   constructor() {
+    afterRenderEffect(() => this.filmCard()?.play());
     inject(DestroyRef).onDestroy(() => this.abort.abort());
     afterNextRender(() => this.zone.runOutsideAngular(() => {
       const stage = this.host.querySelector<HTMLElement>('.stage')!;
       const signal = this.abort.signal;
+      stage.querySelector('.arc')?.addEventListener('click', event => this.preventDragClick(event), {capture:true,signal});
       const start = () => {
         this.abortAnimation?.abort();
         const controller = new AbortController();
         this.abortAnimation = controller;
         this.showingStories.set(false);
+        this.reduced.set(this.media.matches);
+        if(this.media.matches) this.loadStories.set(true);
         if (this.media.matches) return;
         void this.motion.mount(gsap => {
           let last = 0;
@@ -39,6 +47,7 @@ export class HomeScene {
               pin:true,scrub:scene.scrub,invalidateOnRefresh:true
             },onUpdate:() => {
               const progress = tl.progress();
+              if(progress > .14) this.loadStories.set(true);
               this.showingStories.set(progress > .52);
               const step = Math.floor(Math.max(0,progress-.66)*14);
               if(step !== last){this.move(step-last);last=step}
@@ -65,20 +74,34 @@ export class HomeScene {
       this.media.addEventListener('change',start,{signal});
       start();
       const timer = window.setInterval(() => {
-        if(this.showingStories() && !this.paused() && !document.hidden && !stage.matches(':focus-within,:hover') && stage.getBoundingClientRect().bottom>0) this.move(1);
+        if(this.showingStories() && !this.paused() && !document.hidden && !stage.matches(':focus-within') && !stage.querySelector('.arc:hover') && stage.getBoundingClientRect().bottom>0) this.move(1);
       },6500);
       signal.addEventListener('abort',()=>clearInterval(timer),{once:true});
       stage.addEventListener('pointermove',e => {
         if(e.pointerType!=='mouse'||this.paused()||this.media.matches)return;
-        stage.style.setProperty('--pan',((e.clientX/innerWidth-.5)*12)+'px');
+        const horizontal = e.clientX / innerWidth - .5;
+        stage.style.setProperty('--pan', horizontal * 12 + 'px');
+        stage.style.setProperty('--tilt', horizontal * 12 + 'deg');
       },{signal});
     }));
   }
   private abortAnimation?: AbortController;
   move(n:number){this.active.update(i=>(i+n+scene.stories.length)%scene.stories.length)}
+  arrow(event: Event, direction: number) {
+    event.preventDefault();
+    this.move(direction);
+    if ((event.target as HTMLElement).closest('.story-card')) {
+      this.host.querySelectorAll<HTMLAnchorElement>('.story-card')[this.active()]?.focus({preventScroll:true});
+    }
+  }
   offset(i:number){const n=scene.stories.length;return (i-this.active()+n+Math.floor(n/2))%n-Math.floor(n/2)}
   down(e:PointerEvent){this.pointerX=e.clientX;this.dragged=false}
   up(e:PointerEvent){const dx=e.clientX-this.pointerX;if(Math.abs(dx)>35){this.dragged=true;this.move(dx<0?1:-1)}}
   preventDragClick(e:Event){if(this.dragged){e.preventDefault();e.stopImmediatePropagation();this.dragged=false}}
-  get reduced(){return this.media.matches}
+  explore() {
+    const top = this.host.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({top:top + innerHeight * scene.scrollScreens * .75});
+    const heading = this.host.querySelector<HTMLElement>('.story-stage h2');
+    window.setTimeout(() => { if(heading?.isConnected) heading.focus({preventScroll:true}); },1100);
+  }
 }
