@@ -1,7 +1,14 @@
 $mobile: 760px;
-$paper: #fffdf8;
-$ink: #222938;
-$accent: #344763;
-$serif: 'Cormorant Garamond', Georgia, serif;
+$paper: #0b0908;
+$ink: #f7f1e6;
+$accent: #81543e;
+$serif: 'Cormorant Garamond', 'Baskerville', Georgia, serif;
 $sans: 'DM Sans', Arial, sans-serif;
 $gutter: clamp(1.25rem, 6vw, 6rem);
+:root {
+  --paper: #{$paper}; --ink: #{$ink}; --gold: #e7c994; --clay: #c38b6d;
+  --muted: #ccbeae; --surface: #201b17; --line: rgb(247 229 207 / 19%);
+  --glass: linear-gradient(145deg, #342a23ec, #171310f5);
+  --radius: 24px; --ease: cubic-bezier(.2,.75,.2,1);
+  --serif: #{$serif}; --sans: #{$sans};
+}

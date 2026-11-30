@@ -190,3 +190,26 @@ dialog.photo-fullscreen[open] > .section-head { margin: 0 }
 
 ak-photo-hero .actions a {display:inline-block;padding:.7rem 1.15rem;border-radius:.5rem;background:#39231e;color:white;font-weight:600;text-decoration:none}
 ak-photo-hero .actions a:first-child {background:#ffc054;color:#26180e}
+
+/* Shared cinematic frame */
+body { container-type: normal; color-scheme:dark }
+ak-header { position:fixed; inset:12px 12px auto; border-radius:24px 24px 0 0; background:linear-gradient(#100e0bf5,#100e0bbd); backdrop-filter:blur(14px) }
+ak-header header { min-height:70px; position:relative; border:1px solid var(--line); border-radius:inherit; padding-inline:clamp(1rem,3vw,3rem) }
+ak-header .brand { padding:0; background:none; border:0; box-shadow:none }
+ak-header .brand img { width:48px; filter:grayscale(1) sepia(.25); border:0; box-shadow:none }
+ak-header .brand span { display:none }
+ak-header nav a,ak-header nav .navcta,.menu {font:600 .65rem/1.25 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+ak-header nav .navcta {background:transparent;padding:0;border-radius:0}
+ak-header nav .navcta svg {display:none}
+@media(min-width:75.01rem){
+ ak-header .brand {position:absolute;left:50%;transform:translateX(-50%);z-index:1}
+ ak-header nav {width:100%;gap:2rem} ak-header nav a:nth-child(4){margin-left:auto}
+}
+@media(max-width:75rem){ak-header header {min-height:62px} ak-header nav {border-color:var(--line)}}
+main {padding-top:clamp(7rem,10vw,10rem)}
+button,input,select,textarea {background:var(--surface);border-color:var(--line)}
+:focus-visible {outline-color:var(--gold)}
+.skip:focus {position:fixed;top:1rem;z-index:100}
+:root {--brand-gradient:var(--glass);--brand-ivory:var(--ink);--brand-gold:var(--gold)}
+@keyframes route-enter {from {opacity:.3;scale:.994} to {opacity:1;scale:1}}
+@media(prefers-reduced-motion:no-preference){main > router-outlet + * {display:block;animation:route-enter .45s var(--ease)}}

@@ -17,7 +17,7 @@ class Header {
           <h2>{{s.name}}</h2>
           <p>Wedding photography &amp; films in {{s.location}}</p>
           <a [href]="'tel:' + s.phone">{{s.phoneDisplay}}</a>
-          <a class="footer-enquiry" routerLink="/enquire">Enquire about your date ↗</a>
+          <a class="footer-enquiry" routerLink="/enquire">Begin your story ↗</a>
           @if(link){<a [href]="link" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>}
           @if(s.email){<a [href]="'mailto:'+s.email">{{s.email}}</a>}
           <div class="social"><a [href]="s.instagram">Instagram ↗</a><a [href]="s.youtube">YouTube ↗</a></div>
@@ -98,6 +98,10 @@ class Header {
       .photography-services a {display:block;padding:.8rem .4rem;color:#392e34;font-weight:600;text-decoration:none}
       .photography-services a:is(:hover,:focus-visible) {background:#f0e5dc;color:#572c48;text-decoration:underline;text-underline-offset:.22em}
       .awards{margin:2rem 1rem 0}.awards div{display:grid;justify-items:center}.awards img{object-fit:contain}
+      .studio-footer,.studio-details,.developer-credit {background:var(--paper);color:var(--ink);border-color:var(--line)}
+      .studio-details::before {background:linear-gradient(90deg,#100c09dd,#15100ce0),url('/images/stories/shore-3.jpg') center/cover}
+      .studio-details small,.photography-services h3,.photography-services a {color:var(--gold)}
+      .photography-services li,.developer-credit .copyright {border-color:var(--line)}
     `
 })
 class Footer {
@@ -108,6 +112,6 @@ class Footer {
 @Component({ selector: 'ak-root', imports: [Header, Footer, RouterOutlet, StudioChat], template: `<button class="skip" (click)="main.focus()">Skip to content</button><ak-header/><main #main id="main" tabindex="-1"><router-outlet/></main><ak-footer/><ak-studio-chat/>` })
 export class App {
     constructor() { const meta = inject(Meta); inject(Router).events.subscribe(e => { if (!(e instanceof NavigationEnd))
-        return; const parts = e.urlAfterRedirects.split('?')[0].split('/'); const story = published.find(s => s.slug === parts[2]); const names: Record<string, string> = { portfolio: 'Explore photo stories', films: 'Video collections', reviews: 'Reviews & FAQ', about: 'About AK Photography in Ongole', enquire: 'Check availability' }; const title = story?.title || names[parts[1]] || studio.headline; const description = story?.intro || title + ' from AK Photography in Ongole.'; meta.updateTag({ name: 'description', content: description }); for (const [key, value] of Object.entries({ title, description, image: photo(story?.photos[0].image || studio.hero.image, 1200), type: 'website', url: location.origin + parts.join('/') }))
+        return; const parts = e.urlAfterRedirects.split('?')[0].split('/'); const story = published.find(s => s.slug === parts[2]); const names: Record<string, string> = { portfolio: 'Explore photo stories', films: 'Video collections', reviews: 'Reviews & FAQ', about: 'About AK Photography in Ongole', enquire: 'Check availability' }; const title = story?.title || names[parts[1]] || studio.headline; const description = story?.intro || title + ' from AK Photography in Ongole.'; meta.updateTag({ name: 'description', content: description }); for (const [key, value] of Object.entries({ title, description, image: new URL(photo(story?.photos[0].image || studio.hero.image, 1200), location.origin).href, type: 'website', url: location.origin + parts.join('/') }))
         meta.updateTag({ property: 'og:' + key, content: value }); }); }
 }

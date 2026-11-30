@@ -27,7 +27,14 @@
               "scripts": true,
               "styles": true,
               "fonts": false
-            }
+            },
+            "budgets": [
+              {
+                "type": "initial",
+                "maximumWarning": "330kB",
+                "maximumError": "350kB"
+              }
+            ]
           }
         },
         "serve": {
