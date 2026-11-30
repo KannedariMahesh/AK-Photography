@@ -38,14 +38,14 @@ import { RouterLink } from '@angular/router';
   styles: `
     .testimonials {max-width:68rem;margin:0 auto 3rem;padding:0}
     .card-bar,.review-head {display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
-    .card-bar {padding-bottom:.85rem;border-bottom:1px solid #a8baba}
+    .card-bar {padding-bottom:.85rem;border-bottom:1px solid var(--line)}
     .card-bar h1 {margin:0;color:inherit;font:600 clamp(1.65rem,3vw,2.8rem)/1.1 Georgia,serif}
     .review-list {display:grid;margin-top:1.25rem}
     .controls {display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.75rem}
     .controls button {width:44px;height:44px;padding:0;border-radius:50%;font-size:1.5rem}
     .spread.inactive {visibility:hidden}
-    .spread {grid-area:1 / 1;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);min-height:18rem;align-items:stretch;overflow:hidden;background:#506971;color:#fff7e5;border-radius:.75rem}
-    figure {position:relative;margin:0;min-width:0;background:#405960}
+    .spread {grid-area:1 / 1;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);min-height:18rem;align-items:stretch;overflow:hidden;background:var(--surface);color:#fff7e5;border-radius:.75rem}
+    figure {position:relative;margin:0;min-width:0;background:var(--surface)}
     figure img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
     figcaption,.source {font-size:.8rem}
     figcaption {position:absolute;inset:auto 0 0;padding:1.5rem .85rem .65rem;background:linear-gradient(transparent,#142126e6);color:white}
@@ -66,7 +66,7 @@ import { RouterLink } from '@angular/router';
     @media(max-width:650px){
       .spread {grid-template-columns:minmax(0,1fr);min-height:0}
       figure img {position:static;height:auto;aspect-ratio:16/9;object-fit:contain}
-      figcaption {position:static;background:#263b40dc;padding:.35rem .75rem}
+      figcaption {position:static;background:var(--surface);padding:.35rem .75rem}
       .review {padding:1.1rem}
       blockquote {margin:.8rem 0 0;font-size:1rem}
       .card-bar {align-items:flex-start;flex-direction:column;gap:.35rem}

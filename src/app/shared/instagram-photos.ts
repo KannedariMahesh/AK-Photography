@@ -103,9 +103,9 @@ function postTime(post: InstagramPhoto): number {
   `,
   styles: `
     :host {display:contents;width:100cqi;margin-inline:calc(50% - 50cqi)}
-    .journal {text-align:center;background:white;padding:clamp(2rem,4vw,4rem) 0;margin-block:2rem 0}
-    h2 {font-size:clamp(1.1rem,2vw,1.65rem);letter-spacing:.18em;text-transform:uppercase;color:#446d87}
-    h2::after {content:'';display:block;width:min(18rem,64%);height:1px;background:#aab5ba;margin:.85rem auto 1.5rem}
+    .journal {text-align:center;background:var(--surface);padding:clamp(2rem,4vw,4rem) 0;margin-block:2rem 0}
+    h2 {font-size:clamp(1.1rem,2vw,1.65rem);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+    h2::after {content:'';display:block;width:min(18rem,64%);height:1px;background:var(--line);margin:.85rem auto 1.5rem}
     .filters {display:flex;justify-content:center;gap:0;margin:0 0 1rem}
     .filters button {background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;padding:.55rem 1rem}
     .filters button[aria-pressed="true"] {border-bottom-color:currentColor;font-weight:600}

@@ -14,7 +14,7 @@ class Lightbox {
     swipe(e: TouchEvent) { const dx = e.changedTouches[0].clientX - this.x; if (Math.abs(dx) > 50)
         this.move(dx < 0 ? 1 : -1); }
 }
-@Component({ imports: [RouterLink, Lightbox], template: `<a routerLink="/portfolio" queryParamsHandling="preserve">← Portfolio</a>@if(story;as s){<h1>{{s.title}}</h1><small>{{s.category}} {{s.location}} @if(s.demo){ · Demo collection}</small><p>{{s.intro}}</p><ak-lightbox [story]="s"/><a class="btn" routerLink="/enquire" [queryParams]="{service:s.service}">Check availability ↗</a>}@else{<h1>Story unavailable</h1>}` })
+@Component({ imports: [RouterLink, Lightbox], template: `<a routerLink="/portfolio" queryParamsHandling="preserve">← Portfolio</a>@if(story;as s){<div class="gallery-hero"><img [src]="s.photos[0].image" [alt]="s.photos[0].alt"><h1>{{s.title}}</h1></div><small>{{s.category}} {{s.location}} @if(s.demo){ · Demo collection}</small><p>{{s.intro}}</p><ak-lightbox [story]="s"/><a class="btn" routerLink="/enquire" [queryParams]="{service:s.service}">Check availability ↗</a>}@else{<h1>Story unavailable</h1>}` })
 export class Gallery {
     private route = inject(ActivatedRoute);
     get story() { return published.find(s => s.slug === this.route.snapshot.paramMap.get('slug')); }

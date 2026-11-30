@@ -103,10 +103,10 @@ function shuffledCardOrder() {
     `,
     styles: `
       .shoot-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:clamp(1rem,2vw,2rem);margin-top:2rem}
-      .shoot-card {display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.5rem,3vw,2.5rem);border:1px solid #dbceb7;border-radius:.8rem;background:linear-gradient(140deg,#fffdf8 15%,#f3e9da);box-shadow:0 4px 0 #dfd3c1,0 .7rem 1.5rem #382b2010}
-      .shoot-card h3 {margin:0;color:#392d2b;font-size:clamp(1.7rem,2.4vw,2.5rem);line-height:1.12}
-      .shoot-card p {margin:.85rem 0 1.25rem;line-height:1.65;color:#504640}
-      .shoot-card a {margin-top:auto;color:#704621;font-weight:600;text-underline-offset:.25em}
+      .shoot-card {display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.5rem,3vw,2.5rem);border:1px solid var(--line);border-radius:.8rem;background:linear-gradient(140deg,var(--surface) 15%,var(--surface));box-shadow:0 4px 0 var(--line),0 .7rem 1.5rem #382b2010}
+      .shoot-card h3 {margin:0;color:var(--ink);font-size:clamp(1.7rem,2.4vw,2.5rem);line-height:1.12}
+      .shoot-card p {margin:.85rem 0 1.25rem;line-height:1.65;color:var(--muted)}
+      .shoot-card a {margin-top:auto;color:var(--gold);font-weight:600;text-underline-offset:.25em}
       @media(prefers-reduced-motion:no-preference){
         .shoot-card {transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease}
         .shoot-card h3,.shoot-card a {transition:transform .28s ease}
@@ -114,23 +114,23 @@ function shuffledCardOrder() {
         .shoot-card:focus-within :is(h3,a) {transform:translateZ(14px)}
       }
       @media(hover:hover) and (prefers-reduced-motion:no-preference){
-        .shoot-card:hover {transform:perspective(900px) rotateX(3deg) rotateY(-2deg) translateY(-3px);box-shadow:0 5px 0 #d8c6ad,0 1rem 2rem #382b2026}
+        .shoot-card:hover {transform:perspective(900px) rotateX(3deg) rotateY(-2deg) translateY(-3px);box-shadow:0 5px 0 var(--line),0 1rem 2rem #382b2026}
         .shoot-card:hover :is(h3,a) {transform:translateZ(14px)}
       }
-      .about-heading {text-align:center;background:#efe9de;padding:clamp(2rem,6vw,6rem) 1.5rem;margin:0 0 3rem}
+      .about-heading {text-align:center;background:var(--surface);padding:clamp(2rem,6vw,6rem) 1.5rem;margin:0 0 3rem}
       .about-heading h1 {margin:0}
       .about-heading p {margin:1rem auto 0}
-      .studio-values,.mission {text-align:center;font-family:system-ui,sans-serif;color:#202020;padding:clamp(2rem,5vw,5rem) clamp(1rem,4vw,4rem)}
+      .studio-values,.mission {text-align:center;font-family:system-ui,sans-serif;color:var(--ink);padding:clamp(2rem,5vw,5rem) clamp(1rem,4vw,4rem)}
       .studio-values,.mission-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
-      .studio-values {margin:0;background:#fff}
+      .studio-values {margin:0;background:var(--surface)}
       .studio-values svg {width:2.15rem;height:2.15rem;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round}
       .studio-values h2 {font:500 .95rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;margin:1rem 0 .55rem}
-      .studio-values p,.mission-grid p {max-width:25ch;margin:0 auto;color:#606060;line-height:1.65}
-      .mission {margin:0 0 4rem;background:#f8f7f4}
+      .studio-values p,.mission-grid p {max-width:25ch;margin:0 auto;color:var(--muted);line-height:1.65}
+      .mission {margin:0 0 4rem;background:var(--surface)}
       .mission h2 {font:400 clamp(2rem,3.5vw,3.25rem)/1.2 system-ui,sans-serif;margin:0 0 clamp(1.75rem,3vw,3rem)}
-      .mission-grid article {padding:clamp(1.75rem,3vw,3rem) 1.25rem;background:white;border-radius:.65rem;box-shadow:0 .4rem 1.5rem #2720190d}
-      .mission-icon {display:block;width:2.5rem;height:2.5rem;margin-inline:auto;color:#986f14;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-      .mission-grid h3 {font:500 1.45rem/1.25 system-ui,sans-serif;letter-spacing:.05em;color:#986f14;margin:1.35rem 0 .8rem}
+      .mission-grid article {padding:clamp(1.75rem,3vw,3rem) 1.25rem;background:var(--surface);border-radius:.65rem;box-shadow:0 .4rem 1.5rem #2720190d}
+      .mission-icon {display:block;width:2.5rem;height:2.5rem;margin-inline:auto;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+      .mission-grid h3 {font:500 1.45rem/1.25 system-ui,sans-serif;letter-spacing:.05em;color:var(--gold);margin:1.35rem 0 .8rem}
       @media(max-width:850px){.studio-values,.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:480px){.studio-values,.mission-grid{grid-template-columns:1fr}}
       @media(prefers-reduced-motion:no-preference){
@@ -140,12 +140,12 @@ function shuffledCardOrder() {
       }
       @keyframes card-arrival {from{opacity:.65;translate:0 .5rem}to{opacity:1;translate:0 0}}
       .studio-intro {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(2rem,5vw,5rem);max-width:74rem;margin:0 auto 5rem;padding:clamp(1rem,3vw,3rem) 0}
-      .studio-intro h2 {font:500 clamp(2.35rem,3.6vw,3.8rem)/1.1 var(--sans,system-ui),sans-serif;letter-spacing:-.035em;margin:0 0 1.6rem;color:#192135}
-      .studio-intro p {line-height:1.8;color:#484449}
-      .studio-intro p a {color:#98441c;text-underline-offset:.2em}
+      .studio-intro h2 {font:500 clamp(2.35rem,3.6vw,3.8rem)/1.1 var(--sans,system-ui),sans-serif;letter-spacing:-.035em;margin:0 0 1.6rem;color:var(--ink)}
+      .studio-intro p {line-height:1.8;color:var(--muted)}
+      .studio-intro p a {color:var(--gold);text-underline-offset:.2em}
       .studio-intro img {display:block;width:100%;height:auto;border-radius:.6rem;box-shadow:0 .8rem 2rem #27202f1c}
       .intro-actions {display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:1.6rem;font-weight:600}
-      .date-link {padding:.8rem 1.2rem;border-radius:.35rem;color:white;background:#5143bb;text-decoration:none}
+      .date-link {padding:.8rem 1.2rem;border-radius:.35rem;color:white;background:var(--clay);text-decoration:none}
       @media(max-width:760px){.studio-intro{grid-template-columns:1fr;margin-bottom:3rem}}
     `
 })

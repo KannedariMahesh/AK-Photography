@@ -46,9 +46,9 @@ import { FilmCard } from '../shared/cards';
     </div>
   `,
   styles: `
-    .selected-film {min-width:0;color:#324452}
-    .film-frame {padding:.45rem;border:1px solid #d8d5cb;background:white}
-    .film-notes {background:#f6f2e9;text-align:center;position:relative;margin:-1.3rem auto 0;width:92%;padding:clamp(.85rem,1.6vw,1.5rem)}
+    .selected-film {min-width:0;color:var(--ink)}
+    .film-frame {padding:.45rem;border:1px solid var(--line);background:var(--surface)}
+    .film-notes {background:var(--surface);text-align:center;position:relative;margin:-1.3rem auto 0;width:92%;padding:clamp(.85rem,1.6vw,1.5rem)}
     .is-playing .film-notes {margin-top:0}
     .film-grid .selected-film:nth-child(3n+2) {margin-top:clamp(2rem,5vw,6rem)}
     .film-notes h3 {margin:.35rem 0;font-size:clamp(1.25rem,2vw,1.85rem);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}

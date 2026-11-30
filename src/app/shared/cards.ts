@@ -20,7 +20,7 @@ import { Story, Film, photo } from '../content/studio';
     styles: `
       :host{display:block;min-width:0}
       .story{display:block;text-align:left;text-decoration:none;color:inherit}
-      .spread{display:grid;grid-template-columns:3fr 2fr;gap:3px;background:#f3efe8;overflow:hidden;aspect-ratio:5/4}
+      .spread{display:grid;grid-template-columns:3fr 2fr;gap:3px;background:var(--surface);overflow:hidden;aspect-ratio:5/4}
       .spread img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;transition:transform .5s ease}
       .spread img:only-child{grid-column:1/-1}
       .story:hover img,.story:focus-visible img{transform:scale(1.025)}

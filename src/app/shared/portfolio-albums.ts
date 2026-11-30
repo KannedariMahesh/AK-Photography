@@ -72,11 +72,11 @@ function albumTitle(code: string): string {
   styles: `
     :host{display:block}
     .shelf{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1.12fr);align-items:start;gap:clamp(1rem,3.5vw,4rem)}
-    .album-card{display:block;width:100%;padding:0;border:0;border-radius:0;background:transparent;color:#324452;text-align:center}
+    .album-card{display:block;width:100%;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:center}
     .album-card:nth-child(3n+2){margin-top:clamp(2rem,5vw,6rem)}
-    .album-frame{display:block;padding:.45rem;background:white;border:1px solid #d8d5cb}
+    .album-frame{display:block;padding:.45rem;background:var(--surface);border:1px solid var(--line)}
     .album-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-    .label{position:relative;display:grid;justify-items:center;gap:.5rem;width:92%;margin:-1.3rem auto 0;padding:clamp(1rem,2vw,2rem);background:#f6f2e9}
+    .label{position:relative;display:grid;justify-items:center;gap:.5rem;width:92%;margin:-1.3rem auto 0;padding:clamp(1rem,2vw,2rem);background:var(--surface)}
     strong{font:normal clamp(1.35rem,2.4vw,2.5rem)/1.1 Georgia,serif}
     .open-album{text-decoration:underline;text-underline-offset:.2em}
     .album-card:hover .open-album,.album-card:focus-visible .open-album{color:#725739}
