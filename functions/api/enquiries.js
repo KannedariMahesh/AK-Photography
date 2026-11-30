@@ -49,10 +49,28 @@ export async function onRequestPost({request,env}) {
       return Boolean(message?.id);
   }
 
+  let saved = false;
+  if (env.DB) {
+    const fields = [name.trim(), service.trim(), venue.trim(), date, method, contact.trim(), duration.trim(), notes.trim(), 1];
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(fields)));
+    const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+    try {
+      const insert = await env.DB.prepare(
+        'INSERT INTO enquiries (reference, request_key, digest, name, service, venue, event_date, reply_method, contact, duration, notes, consent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(request_key) DO NOTHING'
+      ).bind(reference, key, digest, ...fields).run();
+      if (insert.meta.changes === 0) {
+        const existing = await env.DB.prepare('SELECT reference, digest FROM enquiries WHERE request_key = ?').bind(key).first();
+        return existing?.digest === digest ? reply(200, {reference: existing.reference}) : reply(409, {error:'Enquiry details changed'});
+      }
+      saved = true;
+    } catch {
+      console.error('Enquiry storage failed', {reference});
+    }
+  }
   const results = await Promise.allSettled([notifyEmail(), notifyWhatsApp()]);
   const accepted = results.map(result => result.status === 'fulfilled' && result.value);
   if (!accepted.every(Boolean)) {
     console.warn('Enquiry notification incomplete', {reference, emailAccepted: accepted[0], whatsappAccepted: accepted[1]});
   }
-  return accepted.some(Boolean) ? reply(200, {reference}) : reply(503, {error:'Delivery could not be confirmed'});
+  return saved || accepted.some(Boolean) ? reply(200, {reference}) : reply(503, {error:'Delivery could not be confirmed'});
 }

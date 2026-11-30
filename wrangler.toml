@@ -1,4 +1,5 @@
 name = "ak-photography"
+account_id = "6799a8b41a0848765345623d6de7bf5a"
 compatibility_date = "2025-11-01"
 main = "worker.js"
 
@@ -15,9 +16,7 @@ run_worker_first = ["/api/*"]
 STUDIO_EMAIL = "maheshkannedari@gmail.com"
 STUDIO_WHATSAPP = "919704610236"
 
-# Save enquiries in D1. Create the table once (see README), then replace the two
-# values below with yours from Cloudflare > Storage & Databases > D1 and uncomment.
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "YOUR_DATABASE_NAME"
-# database_id = "YOUR_DATABASE_ID"
+[[d1_databases]]
+binding = "DB"
+database_name = "ak-photography"
+database_id = "01963588-958d-4825-831c-531aa63c0e3a"
